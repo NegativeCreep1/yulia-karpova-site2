@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Юлія Карпова — Тренер Сили Голосу</title>
+  <meta name="description" content="Психологія впливу та управління станом через звук. Голос, який слухають лідери.">
+  <link rel="canonical" href="https://yuliakarpova.com.ua/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yuliakarpova.com.ua/" />
+  <meta property="og:title" content="Юлія Карпова — Тренер Сили Голосу" />
+  <meta property="og:description" content="Авторська методика «Голос без маски». Навчання для лідерів та топ-менеджменту." />
+  <meta property="og:image" content="https://yuliakarpova.com.ua/og-image.jpg" />
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink: #0D0E10;
+      --ink-2: #14161A;
+      --ink-3: #1E2128;
+      --silver: #E8EAF0;
+      --silver-dim: rgba(232,234,240,0.45);
+      --silver-faint: rgba(232,234,240,0.08);
+      --accent: #6C63FF;
+      --accent-2: #9B8BFF;
+      --accent-glow: rgba(108,99,255,0.18);
+      --white: #FFFFFF;
+      --line: rgba(232,234,240,0.1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--silver);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .serif { font-family: 'DM Serif Display', serif; }
+    .mono  { font-family: 'Space Mono', monospace; }
+
+    /* ── FADE-UP ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ══════════════ NAV ══════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 56px;
+      background: rgba(13,14,16,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-brand span { color: var(--accent-2); }
+
+    .nav-links { display: flex; gap: 36px; }
+
+    .nav-link {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.25s;
+    }
+    .nav-link:hover { color: var(--white); }
+
+    .nav-cta {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--accent-2);
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ══════════════ HERO ══════════════ */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Purple grid lines as BG accent */
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(108,99,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+
+    /* Glow blob */
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.14) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 56px 80px;
+      position: relative; z-index: 2;
+    }
+
+    .hero-right {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(30%) contrast(1.05);
+      transition: filter 0.8s;
+    }
+    .hero-right img:hover { filter: grayscale(0%) contrast(1); }
+
+    /* Diagonal overlay on photo */
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,14,16,0.6) 0%, transparent 50%),
+                  linear-gradient(to right, var(--ink) 0%, transparent 30%);
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      font-weight: 400;
+      margin-bottom: 28px;
+      font-family: 'Space Mono', monospace;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block; width: 28px; height: 1px;
+      background: var(--accent-2);
+    }
+
+    .hero-h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(52px, 6.5vw, 96px);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--accent-2);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--silver-dim);
+      font-weight: 300;
+      max-width: 380px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+    .btn-fill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 16px 36px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .btn-fill:hover { background: var(--accent-2); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--line);
+      color: var(--silver-dim);
+      padding: 15px 32px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-ghost:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+    /* Stats strip */
+    .stats-strip {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      position: relative; z-index: 2;
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: 28px 40px;
+      border-right: 1px solid var(--line);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(34px, 4vw, 52px);
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-n span { color: var(--accent-2); }
+
+    .stat-l {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(232,234,240,0.3);
+      font-weight: 400;
+    }
+
+    /* ══════════════ ABOUT ══════════════ */
+    #about {
+      background: var(--ink-2);
+      padding: 120px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Asymmetric accent number */
+    .section-bg-num {
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: 30vw;
+      font-weight: 400;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(108,99,255,0.06);
+      right: -5vw; top: 50%;
+      transform: translateY(-50%);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .about-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 100px;
+      align-items: start;
+      position: relative; z-index: 2;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%; display: block;
+      filter: grayscale(20%);
+      transition: filter 0.6s;
+    }
+    .about-photo img:hover { filter: grayscale(0%); }
+
+    /* Offset border */
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px;
+      right: -12px; bottom: -12px;
+      border: 1px solid rgba(108,99,255,0.25);
+      z-index: -1;
+    }
+
+    .section-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-eyebrow::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    .about-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 4vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .about-h2 em { color: var(--accent-2); font-style: italic; }
+
+    .about-body {
+      font-size: 14px;
+      line-height: 1.95;
+      color: var(--silver-dim);
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .feature-list { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+
+    .feature-item {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(232,234,240,0.4);
+    }
+    .feature-item::before {
+      content: '';
+      flex-shrink: 0;
+      width: 32px; height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    /* ══════════════ SERVICES ══════════════ */
+    #services {
+      background: var(--ink);
+      padding: 120px 56px;
+      position: relative;
+    }
+
+    .services-inner { max-width: 1240px; margin: 0 auto; }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+
+    .services-h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 4vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .services-h2 em { color: var(--accent-2); font-style: italic; }
+
+    .services-sub {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--silver-dim);
+      font-weight: 300;
+      max-width: 320px;
+    }
+
+    /* Asymmetric 3-col grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      margin-bottom: 1px;
+    }
+
+    .scard {
+      background: var(--ink-2);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      display: flex; flex-direction: column;
+    }
+
+    .scard:hover { background: var(--ink-3); }
+
+    .scard-featured {
+      background: var(--ink-3);
+      border: 1px solid rgba(108,99,255,0.2);
+    }
+
+    /* Glow on hover */
+    .scard::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .scard:hover::before { opacity: 1; }
+    .scard-featured::before { opacity: 0.6; }
+
+    .scard-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: rgba(108,99,255,0.5);
+      letter-spacing: 0.2em;
+      margin-bottom: 36px;
+    }
+
+    .scard-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .scard-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .scard-featured .scard-title { color: var(--accent-2); }
+
+    .scard-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--silver-dim);
+      font-weight: 300;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .scard-features { margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+
+    .scard-feat {
+      font-size: 11px;
+      color: rgba(232,234,240,0.3);
+      letter-spacing: 0.04em;
+      padding-left: 18px;
+      position: relative;
+    }
+    .scard-feat::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    .scard-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      border: 1px solid rgba(108,99,255,0.3);
+      padding: 12px 22px;
+      background: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+      width: fit-content;
+    }
+    .scard-btn:hover {
+      background: rgba(108,99,255,0.12);
+      border-color: var(--accent-2);
+    }
+
+    /* Second row – small cards */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .mini-card {
+      background: var(--ink-2);
+      padding: 32px 28px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .mini-card:hover { background: var(--ink-3); }
+    .mini-card:hover::before { opacity: 0.5; }
+
+    .mini-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .mini-desc {
+      font-size: 12px;
+      color: rgba(232,234,240,0.35);
+      line-height: 1.6;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    /* ══════════════ TICKETS / CTA ══════════════ */
+    #tickets {
+      background: var(--ink-2);
+      padding: 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tickets-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+      align-items: stretch;
+    }
+
+    .tickets-left {
+      padding: 100px 80px 100px 0;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative; z-index: 2;
+    }
+
+    /* Large decorative word */
+    .tickets-bg-word {
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: 22vw;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(108,99,255,0.04);
+      bottom: -4vw; right: -4vw;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .event-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(108,99,255,0.6);
+      margin-bottom: 20px;
+    }
+
+    .event-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(30px, 4vw, 58px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .event-title em { color: var(--accent-2); font-style: italic; }
+
+    .event-date {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+      margin-bottom: 44px;
+    }
+
+    .tickets-right {
+      padding: 100px 0 100px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative; z-index: 2;
+    }
+
+    .ticket-card {
+      border: 1px solid rgba(108,99,255,0.2);
+      background: rgba(108,99,255,0.04);
+      padding: 40px;
+    }
+
+    .ticket-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      margin-bottom: 28px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .ticket-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--silver-dim);
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .ticket-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 18px 40px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .ticket-link:hover { background: var(--accent-2); transform: translateY(-2px); }
+
+    /* ══════════════ FOOTER ══════════════ */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid var(--line);
+      padding: 48px 56px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .footer-brand span { color: var(--accent-2); }
+
+    .footer-tagline {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232,234,240,0.2);
+      margin-top: 4px;
+    }
+
+    .footer-links { display: flex; gap: 28px; }
+    .footer-link {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232,234,240,0.35);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-link:hover { color: var(--accent-2); }
+
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: rgba(232,234,240,0.15);
+    }
+
+    /* ══════════════ MODAL ══════════════ */
+    #serviceModal {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+      background: rgba(13,14,16,0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    #serviceModal.open { display: flex; }
+
+    .modal-box {
+      background: var(--ink-3);
+      border: 1px solid rgba(108,99,255,0.25);
+      padding: 48px;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      animation: modalIn 0.35s cubic-bezier(.16,1,.3,1);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none;
+      color: rgba(232,234,240,0.3);
+      font-size: 22px; cursor: pointer;
+      transition: color 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .modal-close:hover { color: var(--accent-2); }
+
+    .modal-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .modal-service-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 36px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-label {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(232,234,240,0.4);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(232,234,240,0.04);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-input:focus { border-color: rgba(108,99,255,0.5); }
+    .form-input::placeholder { color: rgba(232,234,240,0.2); }
+
+    .form-submit {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 17px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.3s;
+    }
+    .form-submit:hover { background: var(--accent-2); }
+
+    /* ══════════════ RESPONSIVE ══════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links, .nav-cta { display: none; }
+
+      #home {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+      .hero-left { padding: 120px 24px 60px; grid-column: 1; grid-row: 1; }
+      .hero-right { grid-column: 1; grid-row: 2; height: 60vw; }
+      .stats-strip { grid-column: 1; grid-row: 3; flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--line); }
+
+      #about, #services, #tickets, footer { padding-left: 24px; padding-right: 24px; }
+
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-photo { max-width: 320px; }
+
+      .services-header { grid-template-columns: 1fr; gap: 20px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: 1fr 1fr; }
+
+      .tickets-inner { grid-template-columns: 1fr; }
+      .tickets-left { padding: 60px 0 40px; border-right: none; border-bottom: 1px solid var(--line); }
+      .tickets-right { padding: 40px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <a href="#" class="nav-brand">Юлія <span>Карпова</span></a>
+
+  <div class="nav-links">
+    <a href="#about"    class="nav-link">Про мене</a>
+    <a href="#services" class="nav-link">Послуги</a>
+    <a href="#tickets"  class="nav-link">Квитки</a>
+  </div>
+
+  <a href="https://concert.ua/uk/event/yulja-karpova" target="_blank" class="nav-cta">Найближча подія →</a>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag reveal">Експертка з публічного впливу · Тренерка сили голосу</div>
+
+    <h1 class="hero-h1 reveal reveal-delay-1">
+      Ваш голос —<br>
+      ваша <em>найсильніша</em><br>
+      зброя
+    </h1>
+
+    <p class="hero-sub reveal reveal-delay-2">
+      Навчу звучати так, щоб вас неможливо було ігнорувати.
+      Авторська методика для лідерів, політиків та підприємців.
+    </p>
+
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="https://concert.ua/uk/event/yulja-karpova" target="_blank" class="btn-fill">
+        → Найближча подія
+      </a>
+      <a href="#about" class="btn-ghost">Дізнатись більше</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="yulia.webp" alt="Юлія Карпова">
+  </div>
+
+  <!-- Stats strip -->
+  <div class="stats-strip">
+    <div class="stat-item reveal">
+      <div class="stat-n">1200<span>+</span></div>
+      <div class="stat-l">Учнів пройшли навчання</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-n">15<span> р.</span></div>
+      <div class="stat-l">Практичного досвіду</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-n">10<span>+</span></div>
+      <div class="stat-l">Топових брендів-клієнтів</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about">
+  <div class="section-bg-num" aria-hidden="true">II</div>
+
+  <div class="about-inner">
+    <div class="about-photo reveal">
+      <img src="yulia2.webp" alt="Про Юлію Карпову">
+    </div>
+
+    <div>
+      <div class="section-eyebrow reveal">Про Юлію</div>
+
+      <h2 class="about-h2 reveal reveal-delay-1">
+        15 років у <em>медіа</em><br>
+        8 років <em>викладання</em>
+      </h2>
+
+      <p class="about-body reveal reveal-delay-2">
+        Юлія Карпова — медіапрофесіоналка з колосальним досвідом на радіо та телебаченні.
+        Тренерка з публічних виступів та впливу, стратегиня публічної комунікації.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        Поєднує техніку голосу, риторику та психологію впевненості.
+        Навчить говорити на рівні лідерів.
+      </p>
+
+      <div class="feature-list reveal reveal-delay-3">
+        <div class="feature-item">Експертка з публічного впливу</div>
+        <div class="feature-item">Спікерка бізнес-форумів та конференцій</div>
+        <div class="feature-item">Тренерка впевненості в складних комунікаціях</div>
+        <div class="feature-item">Менторка топ-менеджерів провідних компаній України</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SERVICES ══════ -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <div class="section-eyebrow reveal">Послуги та менторство</div>
+        <h2 class="services-h2 reveal reveal-delay-1">
+          Програми,<br>що <em>змінюють</em><br>голос і вплив
+        </h2>
+      </div>
+      <p class="services-sub reveal reveal-delay-2">
+        Від постановки природного голосу до кризових комунікацій на рівні CEO.
+      </p>
+    </div>
+
+    <!-- 3 main cards -->
+    <div class="cards-grid">
+
+      <div class="scard reveal">
+        <div class="scard-num">01 ——</div>
+        <div class="scard-icon">🎤</div>
+        <h3 class="scard-title">Публічне мовлення та риторика</h3>
+        <p class="scard-desc">Структура сильної презентації та вміння відповідати на незручні питання</p>
+        <div class="scard-features">
+          <div class="scard-feat">Виступ без страху перед аудиторією</div>
+          <div class="scard-feat">Впевненість на нарадах</div>
+          <div class="scard-feat">Як звучати авторитетно</div>
+        </div>
+        <button class="scard-btn" onclick="openModal('Публічні виступи та риторика')">
+          Обрати програму →
+        </button>
+      </div>
+
+      <div class="scard scard-featured reveal reveal-delay-1">
+        <div class="scard-num">02 ——</div>
+        <div class="scard-icon">🔊</div>
+        <h3 class="scard-title">Голос як інструмент впливу</h3>
+        <p class="scard-desc">Авторська методика. Робота з тембром, глибиною та психологією голосу</p>
+        <div class="scard-features">
+          <div class="scard-feat">Усунення тремтіння голосу</div>
+          <div class="scard-feat">Говорити так, щоб слухали</div>
+          <div class="scard-feat">Тембр, глибина, дихання</div>
+        </div>
+        <button class="scard-btn" onclick="openModal('Голос як інструмент впливу')">
+          Обрати програму →
+        </button>
+      </div>
+
+      <div class="scard reveal reveal-delay-2">
+        <div class="scard-num">03 ——</div>
+        <div class="scard-icon">💎</div>
+        <h3 class="scard-title">Впевненість у публічних ситуаціях</h3>
+        <p class="scard-desc">Робота з внутрішньою опорою. Як не губитися, коли тебе перебивають</p>
+        <div class="scard-features">
+          <div class="scard-feat">Як витримувати критику</div>
+          <div class="scard-feat">Синдром самозванця</div>
+          <div class="scard-feat">Страх оцінки</div>
+        </div>
+        <button class="scard-btn" onclick="openModal('Впевненість у публічних ситуаціях')">
+          Обрати програму →
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 mini cards -->
+    <div class="mini-grid">
+      <div class="mini-card reveal">
+        <div class="mini-title">Комунікація для топ-менеджменту</div>
+        <p class="mini-desc">Комунікація в кризі, публічні заяви керівника та внутрішня комунікація в команді</p>
+        <button class="scard-btn" onclick="openModal('Комунікація для топ-менеджменту')">Обрати →</button>
+      </div>
+
+      <div class="mini-card reveal reveal-delay-1">
+        <div class="mini-title">Жіноче лідерство через голос</div>
+        <p class="mini-desc">Як звучати впевнено поруч із чоловіками, не зменшувати себе, жіночий голос у переговорах</p>
+        <button class="scard-btn" onclick="openModal('Жіноче лідерство через голос')">Обрати →</button>
+      </div>
+
+      <div class="mini-card reveal reveal-delay-2">
+        <div class="mini-title">Медіакомунікація та персональний бренд</div>
+        <p class="mini-desc">Як давати інтерв'ю, формування публічної позиції, голос бренду, як не «злитися» під час хейту</p>
+        <button class="scard-btn" onclick="openModal('Медіакомунікація та персональний бренд')">Обрати →</button>
+      </div>
+
+      <div class="mini-card reveal reveal-delay-3">
+        <div class="mini-title">Персональний коучинг 1:1</div>
+        <p class="mini-desc">Для CEO, політиків, держслужбовців та експертів перед великими виступами</p>
+        <button class="scard-btn" onclick="openModal('Персональний коучинг 1:1')">Обрати →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TICKETS ══════ -->
+<section id="tickets">
+  <div class="tickets-bg-word" aria-hidden="true">VOICE</div>
+
+  <div class="tickets-inner">
+    <div class="tickets-left">
+      <div class="event-label reveal">// Найближча подія</div>
+      <h2 class="event-title reveal reveal-delay-1">
+        Говори,<br>щоб <em>слухали</em><br>
+      </h2>
+      <div class="event-date reveal reveal-delay-2">
+        Авторський інтенсив &nbsp;·&nbsp; Київ, 14 березня 2026
+      </div>
+      <p class="about-body reveal reveal-delay-2" style="max-width: 380px;">
+        «Про виступи, які не втомлюють». Один день, який назавжди змінить те,
+        як вас сприймають, коли ви говорите.
+      </p>
+    </div>
+
+    <div class="tickets-right">
+      <div class="ticket-card reveal">
+        <div class="ticket-badge">Авторський інтенсив</div>
+        <p class="ticket-desc">
+          Практичний інтенсив з Юлією Карповою. Голос, риторика, впевненість.
+          Обмежена кількість місць — для тих, хто готовий змінити свій рівень впливу.
+        </p>
+        <a href="https://concert.ua/uk/event/yulja-karpova"
+           target="_blank"
+           class="ticket-link">
+          Придбати квиток &nbsp;→
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="footer-brand">Юлія <span>Карпова</span></a>
+      <div class="footer-tagline">Тренер сили голосу</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://www.instagram.com/y.karpova/" class="footer-link">Instagram</a>
+      <a href="https://www.facebook.com/yvkarpova?mibextid=wwXIfr&rdid=xrKhZS6I7vr7Z6kM&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CPjcXiptv%2F%3Fmibextid%3DwwXIfr#"
+         class="footer-link">Facebook</a>
+      <a href="mailto:karpova.record.fm@gmail.com" class="footer-link">Email</a>
+    </div>
+
+    <div class="footer-copy">© 2025 Юлія Карпова</div>
+  </div>
+</footer>
+
+<!-- ══════ MODAL ══════ -->
+<div id="serviceModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <div class="modal-title">Записатися на програму</div>
+    <div class="modal-service-name" id="modalServiceName"></div>
+
+    <form id="telegramForm">
+      <input type="hidden" id="selectedService" name="service">
+
+      <div class="form-group">
+        <label class="form-label">Ваше ім'я</label>
+        <input type="text" required name="name" class="form-input" placeholder="Ім'я та прізвище">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input type="tel" required name="phone" class="form-input" placeholder="+380">
+      </div>
+
+      <button type="submit" class="form-submit">Надіслати запит →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════ JS ══════ -->
+<script>
+  /* Scroll reveal */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* Modal */
+  function openModal(serviceName) {
+    document.getElementById('selectedService').value = serviceName;
+    document.getElementById('modalServiceName').innerText = serviceName;
+    document.getElementById('serviceModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('serviceModal').classList.remove('open');
+    document.body.style.overflow = 'auto';
+  }
+
+  window.addEventListener('click', e => {
+    if (e.target.id === 'serviceModal') closeModal();
+  });
+
+  /* Telegram form */
+  document.getElementById('telegramForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const token   = '8234314695:AAFZudgKcOOMeA38MRFFcuXqm_vb5RF3Ls8';
+    const chatId  = 244978047;
+    const data    = new FormData(this);
+    const name    = data.get('name');
+    const phone   = data.get('phone');
+    const service = data.get('service');
+
+    const message =
+      `<b>🔔 НОВА ЗАЯВКА З САЙТУ</b>\n\n` +
+      `<b>👤 Клієнт:</b> ${name}\n` +
+      `<b>📞 Телефон:</b> ${phone}\n` +
+      `<b>🎯 Напрямок:</b> ${service}`;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML' })
+    })
+    .then(r => {
+      if (r.ok) {
+        alert(`Дякуємо, ${name}! Запит надіслано.`);
+        closeModal();
+        this.reset();
+      } else {
+        return r.json().then(d => alert('Помилка: ' + d.description));
+      }
+    })
+    .catch(() => alert('Помилка мережі. Спробуйте пізніше.'));
+  });
+</script>
+</body>
+</html>
